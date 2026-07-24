@@ -3,19 +3,38 @@
 A private, read-only Yahoo Fantasy Football assistant with Discord as its main
 interface.
 
-Phase 1 provides a minimal Discord bot and `/ping` slash command. Yahoo OAuth,
-SQLite storage, roster analysis, CSV projections, strategies, and scheduled
-alerts are intentionally reserved for later phases.
+The current MVP uses fictional offline fixtures to test Discord interactions.
+Yahoo OAuth, SQLite storage, real rosters, CSV projections, and scheduled
+alerts remain intentionally reserved for later phases.
 
 ## Phase 1 features
 
 - Python and `discord.py`
-- Discord slash commands: `/ping` and `/brief`
+- Discord slash commands: `/ping`, `/brief`, `/advice`, `/strategy`, and `/strat`
 - Embed response showing bot latency
+- Fictional, legal lineup recommendations with projected-point differences
+- Per-user in-memory strategy preference: Highest projected, Safe, Balanced, or Upside
 - Environment-based configuration
 - Development-guild command sync for fast local iteration
 - Source layout that can later be packaged for an always-on host
 - No credentials or tokens stored in source control
+
+## Available slash commands
+
+| Command | What it does | Data source |
+|---|---|---|
+| `/ping` | Confirms the bot is online and shows Discord gateway latency. | Live Discord connection only |
+| `/brief` | Shows a sample weekly matchup briefing. | Fictional offline fixture |
+| `/advice` | Recommends only legal fictional lineup swaps and shows projected-point changes. | Fictional offline roster and projections |
+| `/strategy` | Views or changes your recommendation strategy. | In-memory session preference |
+| `/strat` | Shorthand for `/strategy`. | In-memory session preference |
+
+Available strategies are **Highest projected**, **Safe**, **Balanced**, and
+**Upside**. Preferences are specific to your Discord user, but reset whenever
+the bot restarts until SQLite storage is added.
+
+When adding or changing a slash command, update this table and the root
+[`README.md`](../README.md) in the same change.
 
 ## Requirements
 
@@ -70,12 +89,19 @@ python -m fantasy_lens_bot
 Expected terminal output includes:
 
 ```text
-Synced 1 command(s) to development guild ...
+Synced command(s) to development guild ...
 Connected to Discord as ...
 ```
 
-In the configured Discord server, run `/ping` to check the connection or `/brief` to view the fictional offline weekly briefing. The `/ping` command returns a green
-embed containing `Pong!` and the current gateway latency.
+In the configured Discord server, run `/ping` to check the connection or `/brief`
+to view the fictional offline weekly briefing. Use `/advice` to view an offline
+lineup recommendation, and `/strategy` (or `/strat`) to select a strategy. The
+`/ping` command returns a green embed containing `Pong!` and the current gateway
+latency.
+
+`/advice` uses fictional roster, availability, and projection data. It does not
+read Yahoo data, and each response states that clearly. Strategy preferences are
+held in memory for the current bot process and reset when the bot restarts.
 
 Stop the bot with `Ctrl+C`.
 

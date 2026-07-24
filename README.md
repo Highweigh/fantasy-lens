@@ -10,6 +10,11 @@ no web application or web dashboard.
 
 - `/ping` confirms that the bot is connected to Discord.
 - `/brief` displays a fictional weekly briefing for local testing.
+- `/advice` shows a fictional, legal lineup recommendation with projected-point changes.
+- `/strategy` views or changes the recommendation strategy.
+- `/strat` is a shorthand for `/strategy`.
+
+All current commands use fictional offline data. Yahoo is not connected.
 
 ## Run locally
 
@@ -34,5 +39,10 @@ application setup, local configuration, and troubleshooting.
 
 Yahoo Fantasy API approval is pending. New Yahoo features are intentionally on
 hold while the Discord bot foundation is kept stable.
+
+## Development convention
+
+Every new or changed Discord slash command must update both this command list
+and [`discord-bot/README.md`](./discord-bot/README.md) in the same change.
 
 Fantasy Lens is independent and not affiliated with or endorsed by Yahoo.
