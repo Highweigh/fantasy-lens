@@ -39,13 +39,13 @@ No privileged gateway intents are required for `/ping`.
 
 ## 2. Find your test server ID
 
-In Discord, enable **User Settings Ã¢â€ â€™ Advanced Ã¢â€ â€™ Developer Mode**. Right-click
+In Discord, enable **User Settings > Advanced > Developer Mode**. Right-click
 your private server, select **Copy Server ID**, and save it for the next step.
 
 ## 3. Set up locally on Windows PowerShell
 
 ```powershell
-cd "C:\Users\Andrew\Documents\Codex\Projects\yahoo-fantasy-discord-bot"
+cd "C:\Users\Andrew\Documents\Fantasy Lens\discord-bot"
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
