@@ -2,6 +2,8 @@
 
 Fantasy Lens is an early-stage, read-only Yahoo Fantasy Football analytics and Discord assistant. It is designed to turn authorized league context into focused matchup signals, roster analysis, and private weekly briefings.
 
+**Project page:** [highweigh.github.io/fantasy-lens](https://highweigh.github.io/fantasy-lens/)
+
 ## Current status
 
 The project is in foundation development. The initial Yahoo integration will request read-only access through OAuth 2.0 and will not edit lineups, submit transactions, or alter leagues.
