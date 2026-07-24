@@ -1,49 +1,38 @@
 # Fantasy Lens
 
-Fantasy Lens is an early-stage, read-only Yahoo Fantasy Football analytics and Discord assistant. It is designed to turn authorized league context into focused matchup signals, roster analysis, and private weekly briefings.
+Fantasy Lens is a private, Discord-first Yahoo Fantasy Football assistant.
 
-**Project page:** [highweigh.github.io/fantasy-lens](https://highweigh.github.io/fantasy-lens/)
+The current MVP is a local Python bot built with `discord.py`. It provides
+private slash commands and uses only fictional offline fixture data. There is
+no web application or web dashboard.
 
-## Current status
+## Current bot commands
 
-The project is in foundation development. The initial Yahoo integration will request read-only access through OAuth 2.0 and will not edit lineups, submit transactions, or alter leagues.
+- `/ping` confirms that the bot is connected to Discord.
+- `/brief` displays a fictional weekly briefing for local testing.
 
-Planned inputs include:
+## Run locally
 
-- League and scoring settings
-- Teams and authorized-user rosters
-- Matchups and standings
-- Transactions and player availability
-
-Planned outputs include:
-
-- League-aware matchup summaries
-- Roster and availability signals
-- Private weekly briefings
-- Opt-in Discord delivery
-
-## Data practices
-
-- Yahoo access is explicitly authorized by each user through OAuth.
-- Initial API access is read-only.
-- Data is used only for private fantasy-football analysis.
-- Fantasy Lens does not support wagering, advertising, resale, or public redistribution of Yahoo data.
-- Credentials will be encrypted, and operational caching will be kept to the minimum needed for low-volume use.
-- Users will be able to disconnect their Yahoo account and revoke access.
-
-## Development
-
-This public page is built with Next.js.
-
-```bash
-npm install
-npm run dev
+```powershell
+cd "C:\Users\Andrew\Documents\Fantasy Lens\discord-bot"
+.\.venv\Scripts\python.exe -m fantasy_lens_bot
 ```
 
-Open `http://localhost:3000`.
+See the [Discord bot setup guide](./discord-bot/README.md) for Discord
+application setup, local configuration, and troubleshooting.
 
-## Attribution
+## Data and scope
 
-Fantasy data provided by [Yahoo Fantasy](https://football.fantasysports.yahoo.com/).
+- The bot is private and Discord is its primary interface.
+- Current briefing data is fictional and offline; no real Yahoo data is used.
+- Future Yahoo access, if approved, will be user-authorized and read-only.
+- Fantasy Lens will not change lineups, submit transactions, or alter leagues.
+- Fantasy Lens does not support wagering, advertising, resale, or public
+  redistribution of Yahoo data.
 
-Fantasy Lens is an independent project and is not affiliated with or endorsed by Yahoo.
+## Status
+
+Yahoo Fantasy API approval is pending. New Yahoo features are intentionally on
+hold while the Discord bot foundation is kept stable.
+
+Fantasy Lens is independent and not affiliated with or endorsed by Yahoo.
