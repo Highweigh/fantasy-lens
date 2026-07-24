@@ -33,14 +33,15 @@ Planned outputs include:
 
 ## Development
 
-This public page is built with Next.js.
+Fantasy Lens is being built as a Discord-first assistant. The current bot lives
+in [`discord-bot`](./discord-bot) and provides private `/ping` and `/brief`
+slash commands using an entirely fictional offline fixture.
 
-```bash
-npm install
-npm run dev
-```
+See the [Discord bot setup guide](./discord-bot/README.md) to configure the
+bot token locally and start it. The public website is only a project landing
+page; it is not required to use the bot.
 
-Open `http://localhost:3000`.
+No Yahoo credentials or real league data are used by the current MVP.
 
 ## Attribution
 
